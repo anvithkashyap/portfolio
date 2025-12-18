@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 
 export default function AboutSection() {
   return (
-    <section className="relative flex-shrink-0 w-screen h-screen flex items-center overflow-hidden">
-      <div className="flex h-full w-full">
+    <section className="relative flex-shrink-0 w-screen min-h-screen md:h-screen flex items-center overflow-hidden py-16 md:py-0">
+      <div className="flex flex-col md:flex-row h-full w-full">
         {/* Left side - Abstract image */}
-        <div className="w-1/2 h-full relative flex items-center justify-center">
+        <div className="w-full md:w-1/2 h-[40vh] md:h-full relative flex items-center justify-center px-8 md:px-0">
           <motion.div
-            className="relative w-[70%] h-[70%]"
+            className="relative w-[60%] md:w-[70%] h-full md:h-[70%]"
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2 }}
@@ -31,7 +31,7 @@ export default function AboutSection() {
             
             {/* Floating accent */}
             <motion.div
-              className="absolute -bottom-8 -right-8 w-32 h-32 border border-[#e8e4dc]/20 rounded-full"
+              className="absolute -bottom-4 -right-4 md:-bottom-8 md:-right-8 w-16 h-16 md:w-32 md:h-32 border border-[#e8e4dc]/20 rounded-full"
               animate={{ rotate: 360 }}
               transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
             />
@@ -39,23 +39,23 @@ export default function AboutSection() {
         </div>
 
         {/* Right side - Content */}
-        <div className="w-1/2 h-full flex flex-col justify-center pr-20 pl-12">
+        <div className="w-full md:w-1/2 h-auto md:h-full flex flex-col justify-center px-6 md:pr-20 md:pl-12 mt-8 md:mt-0">
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 1 }}
             viewport={{ once: true }}
           >
-            <span className="text-xs tracking-[0.4em] text-[#e8e4dc]/40 uppercase mb-8 block">
+            <span className="text-xs tracking-[0.4em] text-[#e8e4dc]/40 uppercase mb-4 md:mb-8 block">
               About
             </span>
             
-            <h2 className="text-5xl font-light tracking-tight text-[#f5f5f0] mb-8 leading-tight">
+            <h2 className="text-3xl md:text-5xl font-light tracking-tight text-[#f5f5f0] mb-6 md:mb-8 leading-tight">
               Building the future<br />
               <span className="text-[#e8e4dc]/40">of autonomous mobility</span>
             </h2>
 
-            <div className="space-y-6 text-[#e8e4dc]/70 text-lg leading-relaxed max-w-lg">
+            <div className="space-y-4 md:space-y-6 text-[#e8e4dc]/70 text-base md:text-lg leading-relaxed max-w-lg">
               <p>
                 I&apos;m a Computer Science Engineer from JSS Academy of Technical Education, 
                 driven by the endless possibilities of technology.
@@ -68,7 +68,7 @@ export default function AboutSection() {
                 —a deeptech autonomous vehicle startup building infrastructure-led 
                 self-driving technology.
               </p>
-              <p>
+              <p className="hidden md:block">
                 At Dots, I wear multiple hats: architecting cooperative perception systems, 
                 V2X communication protocols, and edge computing infrastructure. Being at a startup 
                 means I also dive into business strategy, marketing, and finance.
@@ -80,31 +80,31 @@ export default function AboutSection() {
 
             {/* Stats */}
             <motion.div
-              className="flex gap-16 mt-12 pt-8 border-t border-[#e8e4dc]/10"
+              className="flex gap-8 md:gap-16 mt-8 md:mt-12 pt-6 md:pt-8 border-t border-[#e8e4dc]/10"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               viewport={{ once: true }}
             >
               <div>
-                <span className="text-4xl font-light text-[#f5f5f0]">8.75</span>
-                <p className="text-xs tracking-[0.2em] text-[#e8e4dc]/40 uppercase mt-2">CGPA</p>
+                <span className="text-2xl md:text-4xl font-light text-[#f5f5f0]">8.75</span>
+                <p className="text-[10px] md:text-xs tracking-[0.2em] text-[#e8e4dc]/40 uppercase mt-1 md:mt-2">CGPA</p>
               </div>
               <div>
-                <span className="text-4xl font-light text-[#f5f5f0]">5+</span>
-                <p className="text-xs tracking-[0.2em] text-[#e8e4dc]/40 uppercase mt-2">Projects</p>
+                <span className="text-2xl md:text-4xl font-light text-[#f5f5f0]">5+</span>
+                <p className="text-[10px] md:text-xs tracking-[0.2em] text-[#e8e4dc]/40 uppercase mt-1 md:mt-2">Projects</p>
               </div>
               <div>
-                <span className="text-4xl font-light text-[#f5f5f0]">∞</span>
-                <p className="text-xs tracking-[0.2em] text-[#e8e4dc]/40 uppercase mt-2">Curiosity</p>
+                <span className="text-2xl md:text-4xl font-light text-[#f5f5f0]">∞</span>
+                <p className="text-[10px] md:text-xs tracking-[0.2em] text-[#e8e4dc]/40 uppercase mt-1 md:mt-2">Curiosity</p>
               </div>
             </motion.div>
           </motion.div>
         </div>
       </div>
 
-      {/* Section divider */}
-      <div className="section-divider absolute right-0 top-1/2 -translate-y-1/2" />
+      {/* Section divider - hidden on mobile */}
+      <div className="hidden md:block section-divider absolute right-0 top-1/2 -translate-y-1/2" />
     </section>
   );
 }

@@ -17,13 +17,22 @@
   --font-mono: var(--font-geist-mono);
 }
 
-* {
-  cursor: none;
+@media (min-width: 768px) {
+  * {
+    cursor: none;
+  }
 }
 
 html {
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+@media (max-width: 767px) {
+  html {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
 }
 
 body {
@@ -32,6 +41,13 @@ body {
   font-family: 'Geist', Arial, Helvetica, sans-serif;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+@media (max-width: 767px) {
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
 }
 
 ::-webkit-scrollbar {

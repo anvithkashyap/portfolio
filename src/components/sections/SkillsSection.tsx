@@ -31,10 +31,10 @@ const skillCategories = [
 
 export default function SkillsSection() {
   return (
-    <section className="relative flex-shrink-0 w-screen h-screen flex items-center overflow-hidden">
-      <div className="w-full h-full flex">
-        {/* Left decorative area */}
-        <div className="w-1/3 h-full relative flex items-center justify-center">
+    <section className="relative flex-shrink-0 w-screen min-h-screen md:h-screen flex items-center overflow-hidden py-16 md:py-0">
+      <div className="w-full h-full flex flex-col md:flex-row">
+        {/* Left decorative area - hidden on mobile */}
+        <div className="hidden md:flex w-1/3 h-full relative items-center justify-center">
           {/* Abstract circular pattern */}
           <motion.svg
             className="w-[80%] h-[80%]"
@@ -86,7 +86,7 @@ export default function SkillsSection() {
         </div>
 
         {/* Right content area */}
-        <div className="w-2/3 h-full flex flex-col justify-center pr-20">
+        <div className="w-full md:w-2/3 h-full flex flex-col justify-center px-6 md:pr-20 md:pl-0">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -96,13 +96,13 @@ export default function SkillsSection() {
             <span className="text-xs tracking-[0.4em] text-[#e8e4dc]/40 uppercase mb-4 block">
               Technical Arsenal
             </span>
-            <h2 className="text-5xl font-light tracking-tight text-[#f5f5f0] mb-12">
+            <h2 className="text-3xl md:text-5xl font-light tracking-tight text-[#f5f5f0] mb-8 md:mb-12">
               Skills & <span className="text-[#e8e4dc]/40">Expertise</span>
             </h2>
           </motion.div>
 
           {/* Skills grid */}
-          <div className="grid grid-cols-2 gap-x-16 gap-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-6 md:gap-y-8">
             {skillCategories.map((cat, catIndex) => (
               <motion.div
                 key={cat.category}
@@ -112,15 +112,15 @@ export default function SkillsSection() {
                 viewport={{ once: true }}
                 className="group"
               >
-                <h3 className="text-xs tracking-[0.3em] text-[#e8e4dc]/50 uppercase mb-4 flex items-center gap-4">
-                  <span className="w-8 h-[1px] bg-[#e8e4dc]/30 group-hover:w-12 transition-all duration-300" />
+                <h3 className="text-[10px] md:text-xs tracking-[0.3em] text-[#e8e4dc]/50 uppercase mb-3 md:mb-4 flex items-center gap-3 md:gap-4">
+                  <span className="w-6 md:w-8 h-[1px] bg-[#e8e4dc]/30 group-hover:w-10 md:group-hover:w-12 transition-all duration-300" />
                   {cat.category}
                 </h3>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2 md:gap-3">
                   {cat.skills.map((skill, skillIndex) => (
                     <motion.span
                       key={skill}
-                      className="px-4 py-2 text-sm text-[#e8e4dc]/70 border border-[#e8e4dc]/10 hover:border-[#e8e4dc]/30 hover:text-[#f5f5f0] transition-all duration-300"
+                      className="px-3 md:px-4 py-1.5 md:py-2 text-xs md:text-sm text-[#e8e4dc]/70 border border-[#e8e4dc]/10 hover:border-[#e8e4dc]/30 hover:text-[#f5f5f0] transition-all duration-300"
                       initial={{ opacity: 0, scale: 0.8 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.4, delay: catIndex * 0.1 + skillIndex * 0.05 }}
@@ -137,7 +137,7 @@ export default function SkillsSection() {
 
           {/* Bottom decorative line */}
           <motion.div
-            className="mt-16 h-[1px] bg-gradient-to-r from-[#e8e4dc]/20 via-[#e8e4dc]/10 to-transparent"
+            className="mt-10 md:mt-16 h-[1px] bg-gradient-to-r from-[#e8e4dc]/20 via-[#e8e4dc]/10 to-transparent"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             transition={{ duration: 1.5 }}
@@ -146,8 +146,8 @@ export default function SkillsSection() {
         </div>
       </div>
 
-      {/* Section divider */}
-      <div className="section-divider absolute right-0 top-1/2 -translate-y-1/2" />
+      {/* Section divider - hidden on mobile */}
+      <div className="hidden md:block section-divider absolute right-0 top-1/2 -translate-y-1/2" />
     </section>
   );
 }
